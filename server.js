@@ -19,9 +19,12 @@ app.use("/public", express.static("public"));
 app.get("/", (req, res) => res.sendFile(__dirname + "/public/index.html"));
 app.get("/admin", (req, res) => res.sendFile(__dirname + "/public/admin.html"));
 
-server.listen(APP_PORT, () =>
-  console.log(`Servidor ouvindo a porta ${APP_PORT}!`)
-);
+if (require.main === module) {
+  server.listen(APP_PORT, () =>
+    console.log(`Servidor ouvindo a porta ${APP_PORT}!`)
+  );
+}
+module.exports = server;
 
 let clients = [];
 
@@ -44,6 +47,7 @@ function handleIncomingMessage(ws, msg) {
   switch (action) {
     case ACTIONS.ADMIN:
       ws.isAdmin = true;
+      updateAdminClientCount();
       break;
     case ACTIONS.DRAW:
       handleDraw(data.code);
