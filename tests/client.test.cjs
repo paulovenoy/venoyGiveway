@@ -24,3 +24,11 @@ test('Código de quem venceu', () => {
   assert.equal(get('message').innerText, 'XZ20');
   assert.ok(get('body').classList.contains('win'));
 });
+
+test('Aviso de vibração para o vencedor', () => {
+  const { timers, receive, vibrations } = page('client');
+  receive({ status: 'youwin', code: 'AB12' });
+  assert.equal(vibrations.length, 0);
+  timers[0].callback();
+  assert.deepEqual(vibrations, [1000]);
+});
