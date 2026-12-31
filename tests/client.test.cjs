@@ -16,3 +16,11 @@ test('Animação antes do resultado', () => {
   assert.ok(get('message').classList.contains('hide-message'));
   assert.equal(timers[0].delay, 4100);
 });
+
+test('Código de quem venceu', () => {
+  const { get, timers, receive } = page('client');
+  receive({ status: 'youwin', code: 'XZ20' });
+  timers[0].callback();
+  assert.equal(get('message').innerText, 'XZ20');
+  assert.ok(get('body').classList.contains('win'));
+});
