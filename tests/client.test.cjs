@@ -32,3 +32,11 @@ test('Aviso de vibração para o vencedor', () => {
   timers[0].callback();
   assert.deepEqual(vibrations, [1000]);
 });
+
+test('Resultado sem suporte a vibração', () => {
+  const { get, timers, receive, context } = page('client');
+  delete context.navigator.vibrate;
+  receive({ status: 'youwin', code: 'M123' });
+  timers[0].callback();
+  assert.equal(get('message').innerText, 'M123');
+});
