@@ -13,3 +13,10 @@ test('Quantidade de participantes', () => {
   receive({ action: 'clientCountUpdate', count: 7 });
   assert.equal(get('clientCount').innerText, 7);
 });
+
+test('Contagem após a última saída', () => {
+  const { get, receive } = page('admin');
+  receive({ action: 'clientCountUpdate', count: 1 });
+  receive({ action: 'clientCountUpdate', count: 0 });
+  assert.equal(get('clientCount').innerText, 0);
+});
