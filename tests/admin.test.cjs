@@ -42,3 +42,11 @@ test('Formato do código da rodada', () => {
   assert.match(socket.sent[0].code, /^[A-Z0-9]{4}$/);
   assert.equal(socket.sent[0].action, 'draw');
 });
+
+test('Código apresentado pelo painel', () => {
+  const { socket, get } = page('admin');
+  socket.readyState = 1;
+  get('draw').events.click();
+  assert.equal(get('message').innerText, socket.sent[0].code);
+  assert.ok(get('message').classList.contains('show-message'));
+});
