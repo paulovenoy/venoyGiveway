@@ -27,3 +27,10 @@ test('Mensagens alheias à contagem', () => {
   receive({ status: 'youlose' });
   assert.equal(get('clientCount').innerText, 3);
 });
+
+test('Sorteio com conexão fechada', () => {
+  const { socket, get } = page('admin');
+  get('draw').events.click();
+  assert.equal(socket.sent.length, 0);
+  assert.equal(get('message').innerText, '');
+});
