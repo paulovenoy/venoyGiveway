@@ -58,3 +58,11 @@ test('Código anterior após derrota', () => {
   assert.equal(get('message').innerText, '');
   assert.equal(get('message').classList.contains('show-message'), false);
 });
+
+test('Fim da rotação do logotipo', () => {
+  const { get, timers, receive } = page('client');
+  receive({ status: 'youlose' });
+  timers[0].callback();
+  assert.equal(get('logo').classList.contains('spin-animation'), false);
+  assert.ok(get('logo').classList.contains('stop-spin'));
+});
