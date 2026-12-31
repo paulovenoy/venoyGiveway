@@ -50,3 +50,10 @@ test('Código apresentado pelo painel', () => {
   assert.equal(get('message').innerText, socket.sent[0].code);
   assert.ok(get('message').classList.contains('show-message'));
 });
+
+test('Confirmação no botão de sorteio', () => {
+  const { socket, get } = page('admin');
+  socket.readyState = 1;
+  get('draw').events.click();
+  assert.equal(get('draw').innerText, 'Sorteado!');
+});
