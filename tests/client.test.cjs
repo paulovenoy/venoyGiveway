@@ -40,3 +40,11 @@ test('Resultado sem suporte a vibração', () => {
   timers[0].callback();
   assert.equal(get('message').innerText, 'M123');
 });
+
+test('Estado visual de quem perdeu', () => {
+  const { get, timers, receive } = page('client');
+  receive({ status: 'youlose' });
+  timers[0].callback();
+  assert.ok(get('body').classList.contains('lose'));
+  assert.ok(get('message').classList.contains('hide-message'));
+});
