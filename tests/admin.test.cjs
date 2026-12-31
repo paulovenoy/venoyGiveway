@@ -57,3 +57,13 @@ test('Confirmação no botão de sorteio', () => {
   get('draw').events.click();
   assert.equal(get('draw').innerText, 'Sorteado!');
 });
+
+test('Reconexão do painel', () => {
+  const { socket, timers, sockets } = page('admin');
+  socket.events.close();
+  assert.equal(timers[0].delay, 5000);
+  timers[0].callback();
+  assert.equal(sockets.length, 2);
+  sockets[1].events.open();
+  assert.deepEqual(sockets[1].sent, [{ action: 'admin' }]);
+});
