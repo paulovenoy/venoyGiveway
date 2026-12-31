@@ -34,3 +34,11 @@ test('Sorteio com conexão fechada', () => {
   assert.equal(socket.sent.length, 0);
   assert.equal(get('message').innerText, '');
 });
+
+test('Formato do código da rodada', () => {
+  const { socket, get } = page('admin');
+  socket.readyState = 1;
+  get('draw').events.click();
+  assert.match(socket.sent[0].code, /^[A-Z0-9]{4}$/);
+  assert.equal(socket.sent[0].action, 'draw');
+});
