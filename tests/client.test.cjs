@@ -66,3 +66,13 @@ test('Fim da rotação do logotipo', () => {
   assert.equal(get('logo').classList.contains('spin-animation'), false);
   assert.ok(get('logo').classList.contains('stop-spin'));
 });
+
+test('Nova rodada após derrota', () => {
+  const { get, timers, receive } = page('client');
+  receive({ status: 'youlose' });
+  timers.shift().callback();
+  receive({ status: 'youwin', code: 'QW12' });
+  assert.equal(get('logo').classList.contains('stop-spin'), false);
+  timers.shift().callback();
+  assert.equal(get('message').innerText, 'QW12');
+});
