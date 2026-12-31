@@ -48,3 +48,13 @@ test('Estado visual de quem perdeu', () => {
   assert.ok(get('body').classList.contains('lose'));
   assert.ok(get('message').classList.contains('hide-message'));
 });
+
+test('Código anterior após derrota', () => {
+  const { get, timers, receive } = page('client');
+  receive({ status: 'youwin', code: 'AAAA' });
+  timers.shift().callback();
+  receive({ status: 'youlose' });
+  timers.shift().callback();
+  assert.equal(get('message').innerText, '');
+  assert.equal(get('message').classList.contains('show-message'), false);
+});
