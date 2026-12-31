@@ -7,3 +7,9 @@ test('Registro do painel', () => {
   socket.events.open();
   assert.deepEqual(socket.sent, [{ action: 'admin' }]);
 });
+
+test('Quantidade de participantes', () => {
+  const { get, receive } = page('admin');
+  receive({ action: 'clientCountUpdate', count: 7 });
+  assert.equal(get('clientCount').innerText, 7);
+});
