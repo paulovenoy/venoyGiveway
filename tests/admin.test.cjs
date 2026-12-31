@@ -20,3 +20,10 @@ test('Contagem após a última saída', () => {
   receive({ action: 'clientCountUpdate', count: 0 });
   assert.equal(get('clientCount').innerText, 0);
 });
+
+test('Mensagens alheias à contagem', () => {
+  const { get, receive } = page('admin');
+  receive({ action: 'clientCountUpdate', count: 3 });
+  receive({ status: 'youlose' });
+  assert.equal(get('clientCount').innerText, 3);
+});
